@@ -43,6 +43,28 @@ Ce dépôt GitHub en est une copie mensuelle, archivée sur Zenodo avec un DOI p
 | `etats_financiers/etats_financiers_long.parquet` | une ligne par société, état, exercice et poste (FCFA, en unités) |
 | `etats_financiers/bilan.parquet`, `compte_de_resultat.parquet`, `flux_de_tresorerie.parquet` | les mêmes données, une colonne par poste |
 
+## Un fichier par société
+
+Le dossier `by_ticker/` contient la base complète découpée : un CSV pour chacune des 48 sociétés, avec les mêmes 48 colonnes. On peut lire une société sans ouvrir les autres.
+
+| Fichier | Contenu |
+|---|---|
+| `<TICKER>.csv` | Les lignes d'une seule société, copiées sans aucun changement |
+| `MANIFESTE.csv` | Nombre de lignes, de documents, taille et empreinte SHA-256 de chaque fichier |
+| `SCHEMA.json` | Type, sens et valeurs possibles de chaque colonne, et taux du dollar par exercice |
+| `DATES_SOURCES.csv` | D'où vient la date de publication de chacun des 896 documents |
+
+Les fichiers viennent de `etats_financiers_brvm.csv` dans son état du 29/12/2026 (commit `a238688` de la base). Remis bout à bout, ils le redonnent octet pour octet. Pour travailler sur une version qui ne bouge pas, notez le numéro du commit.
+
+**À savoir pour utiliser les montants et les dates**
+
+- **Dates.** C'est la date de mise en ligne du document sur brvm.org ou au bulletin officiel de la BRVM, au format AAAA-MM-JJ. 19 documents n'en ont pas. `DATES_SOURCES.csv` donne la source de chaque date et l'ancienne valeur des 50 dates corrigées le 29/12/2026.
+- **Signes.** `valeur` et `valeur_fcfa` gardent le signe imprimé. Pour un résultat net, prenez `valeur_signee`, où une perte est toujours négative.
+- **Exercice précédent.** Seule la colonne de l'exercice est saisie. Quand `valeur` vaut 0, `texte_imprime` peut contenir un numéro de note ou le chiffre de l'année d'avant (137 lignes).
+- **Dollars.** Les comptes d'Ecobank Transnational sont convertis avec l'euro à 655,957 F CFA et les cours de la Banque centrale européenne : dernier cours de l'année pour le bilan, moyenne de l'année pour les autres états.
+
+Le dossier `etats_financiers/` de ce dépôt est une base plus ancienne, sans date de publication. `by_ticker/` vient de la nouvelle base.
+
 ## Contrôles
 
 - Prix : le cours précédent d'une séance est égal à la référence de la séance d'avant pour 99,7 % des lignes

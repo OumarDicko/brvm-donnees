@@ -1,0 +1,501 @@
+{
+ "titre": "BRVM, états financiers des sociétés cotées (2013-2025), base complète, un fichier par société",
+ "auteur": "Oumar Dicko",
+ "licence": "CC BY 4.0",
+ "version_schema": "1.0",
+ "source": {
+  "depot": "https://huggingface.co/datasets/OumarDicko/brvm-etats-financiers",
+  "fichier": "etats_financiers_brvm.csv",
+  "commit": "a238688b10906a6ce122d034293a75694e339a91",
+  "sha256": "6695a57b2238326bb7287629472d9b2b3d185229e10bcbc8b2e2df144f6f1ea9",
+  "lignes": 94643
+ },
+ "format": {
+  "encodage": "UTF-8 sans BOM",
+  "separateur": ",",
+  "guillemets": "\"",
+  "fin_de_ligne": "LF",
+  "decimale": ".",
+  "vide": "champ vide = valeur absente",
+  "entete": "première ligne, identique dans tous les fichiers"
+ },
+ "dollars": {
+  "regle": "655,957 / cours de l'euro en dollars de la Banque centrale européenne. Bilan : dernier cours de l'année. Autres états : moyenne de l'année.",
+  "fcfa_pour_1_dollar": [
+   {
+    "exercice": 2013,
+    "bilan": 475.6414,
+    "autres_etats": 493.8996
+   },
+   {
+    "exercice": 2014,
+    "bilan": 540.2825,
+    "autres_etats": 493.7573
+   },
+   {
+    "exercice": 2015,
+    "bilan": 602.514,
+    "autres_etats": 591.2117
+   },
+   {
+    "exercice": 2016,
+    "bilan": 622.2911,
+    "autres_etats": 592.6056
+   },
+   {
+    "exercice": 2017,
+    "bilan": 546.9499,
+    "autres_etats": 580.6567
+   },
+   {
+    "exercice": 2018,
+    "bilan": 572.8882,
+    "autres_etats": 555.4465
+   },
+   {
+    "exercice": 2019,
+    "bilan": 583.9033,
+    "autres_etats": 585.9508
+   },
+   {
+    "exercice": 2020,
+    "bilan": 534.5587,
+    "autres_etats": 574.2945
+   },
+   {
+    "exercice": 2021,
+    "bilan": 579.1603,
+    "autres_etats": 554.6078
+   },
+   {
+    "exercice": 2022,
+    "bilan": 614.9981,
+    "autres_etats": 622.9123
+   },
+   {
+    "exercice": 2023,
+    "bilan": 593.6262,
+    "autres_etats": 606.655
+   },
+   {
+    "exercice": 2024,
+    "bilan": 631.3957,
+    "autres_etats": 606.0318
+   },
+   {
+    "exercice": 2025,
+    "bilan": 558.2613,
+    "autres_etats": 580.5016
+   }
+  ]
+ },
+ "colonnes": [
+  {
+   "nom": "id_ligne",
+   "type": "entier",
+   "description": "Numéro unique de la ligne",
+   "vide_possible": false
+  },
+  {
+   "nom": "code_id",
+   "type": "texte",
+   "description": "Code unique de la ligne",
+   "vide_possible": false
+  },
+  {
+   "nom": "document",
+   "type": "texte",
+   "description": "Nom du PDF",
+   "vide_possible": false
+  },
+  {
+   "nom": "ticker",
+   "type": "texte",
+   "description": "Code BRVM de la société ; une seule valeur par fichier",
+   "vide_possible": false
+  },
+  {
+   "nom": "societe",
+   "type": "texte",
+   "description": "Nom de la société",
+   "vide_possible": false
+  },
+  {
+   "nom": "exercice",
+   "type": "entier",
+   "description": "Année de l'exercice auquel le montant se rapporte",
+   "vide_possible": false
+  },
+  {
+   "nom": "version",
+   "type": "texte",
+   "description": "Nature du document",
+   "vide_possible": false,
+   "valeurs_admises": [
+    "annule et remplace",
+    "approuvée",
+    "approuvée / certifiée",
+    "certifiée",
+    "certifiée (rapport des CAC)",
+    "certifiée et approuvée",
+    "certifiée et approuvée (rapport d’AGO)",
+    "non auditée",
+    "provisoire",
+    "provisoire (annule et remplace)",
+    "présentation des résultats",
+    "publiée",
+    "rapport annuel",
+    "rapport annuel du groupe",
+    "rapport d'activité",
+    "rapport de gestion",
+    "validée par les CAC, non approuvée (annule et remplace)"
+   ]
+  },
+  {
+   "nom": "perimetre",
+   "type": "texte",
+   "description": "Comptes de la société seule, du groupe ou du secteur concédé",
+   "vide_possible": false,
+   "valeurs_admises": [
+    "consolidé",
+    "secteur concédé (autorité concédante)",
+    "social"
+   ]
+  },
+  {
+   "nom": "norme",
+   "type": "texte",
+   "description": "Référentiel comptable",
+   "vide_possible": false,
+   "valeurs_admises": [
+    "IFRS",
+    "PCB UMOA 1996",
+    "PCB UMOA révisé",
+    "SYSCOHADA / IFRS (transition)",
+    "SYSCOHADA 1998",
+    "SYSCOHADA révisé"
+   ]
+  },
+  {
+   "nom": "modele_codes",
+   "type": "texte",
+   "description": "Modèle de codes utilisé",
+   "vide_possible": false,
+   "valeurs_admises": [
+    "IFRS",
+    "IFRS banque",
+    "PCB 1996 résumé BOA",
+    "PCB UMOA 1996",
+    "PCB UMOA révisé",
+    "PCB révisé Coris",
+    "SYSCOHADA / IFRS (transition)",
+    "SYSCOHADA 1998",
+    "SYSCOHADA révisé"
+   ]
+  },
+  {
+   "nom": "audite",
+   "type": "texte",
+   "description": "Selon le document",
+   "vide_possible": false,
+   "valeurs_admises": [
+    "inconnu",
+    "non",
+    "oui"
+   ]
+  },
+  {
+   "nom": "approuve_ag",
+   "type": "texte",
+   "description": "Approuvé en assemblée générale, selon le document",
+   "vide_possible": true,
+   "valeurs_admises": [
+    "inconnu",
+    "non",
+    "oui"
+   ]
+  },
+  {
+   "nom": "page",
+   "type": "entier",
+   "description": "Page du PDF, la première est 1",
+   "vide_possible": false
+  },
+  {
+   "nom": "boite_x0",
+   "type": "decimal",
+   "description": "Gauche du cadre, en points PDF, origine en haut à gauche",
+   "vide_possible": false
+  },
+  {
+   "nom": "boite_y0",
+   "type": "decimal",
+   "description": "Haut du cadre",
+   "vide_possible": false
+  },
+  {
+   "nom": "boite_x1",
+   "type": "decimal",
+   "description": "Droite du cadre",
+   "vide_possible": false
+  },
+  {
+   "nom": "boite_y1",
+   "type": "decimal",
+   "description": "Bas du cadre",
+   "vide_possible": false
+  },
+  {
+   "nom": "etat",
+   "type": "texte",
+   "description": "État financier",
+   "vide_possible": false,
+   "valeurs_admises": [
+    "affectation",
+    "bilan",
+    "flux",
+    "hors_bilan",
+    "resultat",
+    "resultat_global",
+    "soldes_gestion",
+    "variation_cp"
+   ]
+  },
+  {
+   "nom": "section",
+   "type": "texte",
+   "description": "Partie de l'état",
+   "vide_possible": true,
+   "valeurs_admises": [
+    "actif",
+    "affectation",
+    "bilan",
+    "capitaux_propres",
+    "charges",
+    "flux",
+    "hors_bilan",
+    "passif",
+    "produits",
+    "resultat",
+    "resultat_global",
+    "resultat_par_action",
+    "soldes",
+    "variation_capitaux_propres"
+   ]
+  },
+  {
+   "nom": "tableau",
+   "type": "entier",
+   "description": "Numéro du tableau sur la page",
+   "vide_possible": false
+  },
+  {
+   "nom": "ordre",
+   "type": "entier",
+   "description": "Ordre dans le tableau",
+   "vide_possible": false
+  },
+  {
+   "nom": "type_tableau",
+   "type": "texte",
+   "description": "État détaillé ou résumé",
+   "vide_possible": true,
+   "valeurs_admises": [
+    "capitaux propres après affectation",
+    "détaillé",
+    "résumé",
+    "résumé du rapport"
+   ]
+  },
+  {
+   "nom": "type_ligne",
+   "type": "texte",
+   "description": "Ligne particulière (« dont », report…)",
+   "vide_possible": true
+  },
+  {
+   "nom": "code_imprime",
+   "type": "texte",
+   "description": "Code imprimé",
+   "vide_possible": true
+  },
+  {
+   "nom": "libelle_imprime",
+   "type": "texte",
+   "description": "Libellé imprimé",
+   "vide_possible": true
+  },
+  {
+   "nom": "texte_imprime",
+   "type": "texte",
+   "description": "Montant tel qu'écrit sur la page, avec signes et parenthèses ; vide pour une case vide, un tiret ou un texte illisible par la machine. Si `valeur` vaut 0, il peut contenir un numéro de note ou le chiffre de l'exercice précédent : prendre `valeur`",
+   "vide_possible": true
+  },
+  {
+   "nom": "colonne",
+   "type": "texte",
+   "description": "TAFIRE à deux colonnes : gauche = emplois, droite = ressources. Ne désigne jamais l'exercice précédent",
+   "vide_possible": true,
+   "valeurs_admises": [
+    "droite",
+    "gauche"
+   ]
+  },
+  {
+   "nom": "valeur",
+   "type": "decimal",
+   "description": "Montant dans l'unité du document, avec le signe imprimé. 0 pour une case vide ou un tiret",
+   "vide_possible": false
+  },
+  {
+   "nom": "unite",
+   "type": "texte",
+   "description": "Unité de `valeur`",
+   "vide_possible": false,
+   "valeurs_admises": [
+    "F CFA",
+    "cents USD",
+    "milliards",
+    "milliers",
+    "milliers USD",
+    "milliers de tonnes (kt)",
+    "millions",
+    "millions d'actions",
+    "nombre d'actions"
+   ]
+  },
+  {
+   "nom": "type_montant",
+   "type": "texte",
+   "description": "montant, par action ou nombre",
+   "vide_possible": false,
+   "valeurs_admises": [
+    "montant",
+    "nombre",
+    "par action"
+   ]
+  },
+  {
+   "nom": "valeur_fcfa",
+   "type": "decimal",
+   "description": "Montant en F CFA, avec le signe de `valeur`, donc parfois une perte imprimée sans signe : pour un résultat net, prendre `valeur_signee`",
+   "vide_possible": true
+  },
+  {
+   "nom": "code_harmonise",
+   "type": "texte",
+   "description": "Code commun aux sociétés d'une même norme",
+   "vide_possible": true
+  },
+  {
+   "nom": "couverture",
+   "type": "texte",
+   "description": "Postes élémentaires contenus dans la ligne",
+   "vide_possible": true
+  },
+  {
+   "nom": "code_exact",
+   "type": "booleen",
+   "description": "True si la ligne est exactement ce poste",
+   "vide_possible": false
+  },
+  {
+   "nom": "lecture",
+   "type": "texte",
+   "description": "Mode de lecture du montant",
+   "vide_possible": false,
+   "valeurs_admises": [
+    "OCR (scan)",
+    "lu sur l'image",
+    "texte du PDF"
+   ]
+  },
+  {
+   "nom": "preuve",
+   "type": "texte",
+   "description": "Contrôle fait à la saisie",
+   "vide_possible": false
+  },
+  {
+   "nom": "copie_dans_document",
+   "type": "booleen",
+   "description": "True si l'état est publié deux fois dans le document",
+   "vide_possible": false
+  },
+  {
+   "nom": "anomalie_document",
+   "type": "texte",
+   "description": "Erreur du document ou remarque",
+   "vide_possible": true
+  },
+  {
+   "nom": "raison_controle",
+   "type": "texte",
+   "description": "Raison du statut",
+   "vide_possible": false
+  },
+  {
+   "nom": "statut_controle",
+   "type": "texte",
+   "description": "Résultat du contrôle des additions",
+   "vide_possible": false,
+   "valeurs_admises": [
+    "arrondi",
+    "erreur du document",
+    "hors calcul",
+    "juste",
+    "montant nul",
+    "non confirmé",
+    "non testable (cause écrite)"
+   ]
+  },
+  {
+   "nom": "additions_controle",
+   "type": "texte",
+   "description": "`id_ligne` des totaux où entre la ligne, toujours dans le même fichier",
+   "vide_possible": true
+  },
+  {
+   "nom": "cause_ecrite",
+   "type": "texte",
+   "description": "Cause d'une addition impossible à vérifier",
+   "vide_possible": true
+  },
+  {
+   "nom": "concept",
+   "type": "texte",
+   "description": "Notion commune à toutes les normes",
+   "vide_possible": true
+  },
+  {
+   "nom": "precision_concept",
+   "type": "texte",
+   "description": "Ce que le montant inclut",
+   "vide_possible": true
+  },
+  {
+   "nom": "regle_concept",
+   "type": "texte",
+   "description": "Règle qui a donné le concept",
+   "vide_possible": true
+  },
+  {
+   "nom": "famille_concept",
+   "type": "texte",
+   "description": "Famille de la notion",
+   "vide_possible": true
+  },
+  {
+   "nom": "valeur_signee",
+   "type": "decimal",
+   "description": "Résultats nets seulement : F CFA avec le signe économique, une perte étant négative",
+   "vide_possible": true
+  },
+  {
+   "nom": "date_publication",
+   "type": "date AAAA-MM-JJ",
+   "description": "Date de publication du document, vide si elle n'est pas connue",
+   "vide_possible": true
+  }
+ ]
+}
